@@ -1,5 +1,6 @@
 package com.br.mateus.posmoveis.prjsharedpreferences
 
+import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.widget.Button
@@ -18,6 +19,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var imgStar: ImageView
     private lateinit var btnAlternar: Button
+    private lateinit var btnSettings: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,6 +52,12 @@ class MainActivity : AppCompatActivity() {
             sharedPreferences.edit {
                 putBoolean("isLigado", ligado)
             }
+        }
+
+        btnSettings = findViewById(R.id.btn_settings)
+        btnSettings.setOnClickListener {
+            val intent = Intent(this, SettingsActivity::class.java)
+            startActivity(intent)
         }
     }
 }
