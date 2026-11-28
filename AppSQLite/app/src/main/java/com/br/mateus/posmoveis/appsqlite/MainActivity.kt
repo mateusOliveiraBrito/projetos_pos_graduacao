@@ -15,6 +15,8 @@ import androidx.core.view.WindowInsetsCompat
 import com.br.mateus.posmoveis.appsqlite.database.DatabaseHandler
 import com.br.mateus.posmoveis.appsqlite.databinding.ActivityMainBinding
 import com.br.mateus.posmoveis.appsqlite.entity.Cadastro
+import com.google.firebase.Firebase
+import com.google.firebase.firestore.firestore
 
 class MainActivity : AppCompatActivity() {
 
