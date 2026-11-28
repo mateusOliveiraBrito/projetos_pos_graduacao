@@ -2,6 +2,7 @@ package com.br.mateus.posmoveis.appsqlite.adapter
 
 import android.widget.BaseAdapter
 import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,6 +10,7 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import com.br.mateus.posmoveis.appsqlite.MainActivity
 import com.br.mateus.posmoveis.appsqlite.R
 import com.br.mateus.posmoveis.appsqlite.entity.Cadastro
 
@@ -45,7 +47,8 @@ class ItemListaAdapter(
         txtTelefoneElemento.text = registros.get(position).telefone
 
         btnEditarElemento.setOnClickListener {
-            Toast.makeText(context, "Em desenvolvimento", Toast.LENGTH_SHORT).show()
+            val i = Intent(context, MainActivity::class.java)
+            context.startActivity(i)
         }
 
         return v
