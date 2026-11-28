@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -94,16 +95,25 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun btnExcluirClick() {
-        banco.excluir(binding.edTxtCodigo.text.toString().toInt())
 
-        Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
-        finish()
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("Confirma a exclusão?")
+        builder.setCancelable(false)
+        builder.setNegativeButton("Cancelar", null)
+        builder.setPositiveButton("Confirmar", { dialog, which ->
+            banco.excluir(binding.edTxtCodigo.text.toString().toInt())
+
+            Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
+            finish()
+        })
+        builder.show()
     }
 
     fun btnPesquisarClick() {
         val cadastro: Cadastro? = banco.pesquisar(binding.edTxtCodigo.text.toString().toInt())
 
         if (cadastro != null) {
+            // é possível inserir componentes aqui via kotlin
             binding.edTxtNome.setText(cadastro.nome)
             binding.edTxtTelefone.setText(cadastro.telefone)
         } else {
