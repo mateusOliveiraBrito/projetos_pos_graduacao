@@ -48,6 +48,9 @@ class ItemListaAdapter(
 
         btnEditarElemento.setOnClickListener {
             val i = Intent(context, MainActivity::class.java)
+            i.putExtra( "id", registros.get(position).id )
+            i.putExtra( "nome", registros.get(position).nome )
+            i.putExtra( "telefone", registros.get(position).telefone )
             context.startActivity(i)
         }
 

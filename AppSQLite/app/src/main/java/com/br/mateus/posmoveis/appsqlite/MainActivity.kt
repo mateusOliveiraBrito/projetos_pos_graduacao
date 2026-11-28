@@ -35,6 +35,10 @@ class MainActivity : AppCompatActivity() {
 
         this.banco = DatabaseHandler.getInstance(this)
 
+        binding.edTxtCodigo.setText(intent.getIntExtra("id", 0).toString())
+        binding.edTxtNome.setText(intent.getStringExtra("nome"))
+        binding.edTxtTelefone.setText(intent.getStringExtra("telefone"))
+
         this.binding.btnIncluir.setOnClickListener {
             btnIncluirClick()
         }
