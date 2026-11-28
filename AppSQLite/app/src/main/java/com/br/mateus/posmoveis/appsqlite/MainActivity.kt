@@ -5,6 +5,7 @@ import android.content.Intent
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -35,9 +36,19 @@ class MainActivity : AppCompatActivity() {
 
         this.banco = DatabaseHandler.getInstance(this)
 
-        binding.edTxtCodigo.setText(intent.getIntExtra("id", 0).toString())
-        binding.edTxtNome.setText(intent.getStringExtra("nome"))
-        binding.edTxtTelefone.setText(intent.getStringExtra("telefone"))
+        if (intent.getIntExtra("id", 0) != 0) {
+            binding.btnIncluir.visibility = View.GONE
+
+            binding.edTxtCodigo.setText(intent.getIntExtra("id", 0).toString())
+            binding.edTxtNome.setText(intent.getStringExtra("nome"))
+            binding.edTxtTelefone.setText(intent.getStringExtra("telefone"))
+        } else {
+            binding.txtLblCodigo.visibility = View.GONE
+            binding.edTxtCodigo.visibility = View.GONE
+            binding.btnAlterar.visibility = View.GONE
+            binding.btnExcluir.visibility = View.GONE
+            binding.btnPesquisar.visibility = View.GONE
+        }
 
         this.binding.btnIncluir.setOnClickListener {
             btnIncluirClick()
@@ -54,10 +65,6 @@ class MainActivity : AppCompatActivity() {
         this.binding.btnPesquisar.setOnClickListener {
             btnPesquisarClick()
         }
-
-        this.binding.btnListar.setOnClickListener {
-            btnListarClick()
-        }
     }
 
     fun btnIncluirClick() {
@@ -70,6 +77,7 @@ class MainActivity : AppCompatActivity() {
         banco.inserir(cadastro)
 
         Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
+        finish()
     }
 
     fun btnAlterarClick() {
@@ -82,12 +90,14 @@ class MainActivity : AppCompatActivity() {
         banco.alterar(cadastro)
 
         Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
+        finish()
     }
 
     fun btnExcluirClick() {
         banco.excluir(binding.edTxtCodigo.text.toString().toInt())
 
         Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
+        finish()
     }
 
     fun btnPesquisarClick() {
@@ -99,28 +109,5 @@ class MainActivity : AppCompatActivity() {
         } else {
             Toast.makeText(this, "Registro não encontrado", Toast.LENGTH_SHORT).show()
         }
-    }
-
-    fun btnListarClick() {
-
-        val i = Intent(this, ListarActivity::class.java)
-        startActivity(i)
-
-        /*val cadastros = banco.listarCadastros()
-
-        val saida = StringBuilder()
-
-        for (cadastro in cadastros) {
-            saida.append(cadastro.nome)
-            saida.append(" - ")
-            saida.append(cadastro.telefone)
-            saida.append("\n")
-        }
-
-        Toast.makeText(
-            this,
-            saida.toString(),
-            Toast.LENGTH_SHORT
-        ).show()*/
     }
 }

@@ -1,5 +1,6 @@
 package com.br.mateus.posmoveis.appsqlite
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.CursorAdapter
@@ -32,6 +33,15 @@ class ListarActivity : AppCompatActivity() {
         }
 
         montarListaInicial()
+
+        bindingListar.fabNovoRegistro.setOnClickListener {
+            fabNovoRegistroClick()
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        montarListaInicial()
     }
 
     private fun montarListaInicial() {
@@ -40,5 +50,10 @@ class ListarActivity : AppCompatActivity() {
         val listaAdapter = ItemListaAdapter(this, cadastros)
 
         bindingListar.lvCadastro.adapter = listaAdapter
+    }
+
+    private fun fabNovoRegistroClick() {
+        val i = Intent(this, MainActivity::class.java)
+        startActivity(i)
     }
 }
